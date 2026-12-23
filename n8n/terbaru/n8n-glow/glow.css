@@ -1,0 +1,164 @@
+g.n8nglow {
+  pointer-events: none;
+}
+
+g.n8nglow path {
+  fill: none;
+  stroke: var(--n8nglow-color);
+  stroke-linecap: round;
+  stroke-dasharray: 26 200;
+}
+
+g.n8nglow .halo {
+  stroke-width: calc(12px * var(--canvas-zoom-compensation-factor, 1) * (0.4 + 0.6 * var(--n8nglow-intensity, 1)));
+  stroke-opacity: calc(0.35 * var(--n8nglow-intensity, 1));
+}
+
+g.n8nglow .mid {
+  stroke-width: calc(7px * var(--canvas-zoom-compensation-factor, 1) * (0.4 + 0.6 * var(--n8nglow-intensity, 1)));
+  stroke-opacity: calc(0.75 * var(--n8nglow-intensity, 1));
+}
+
+g.n8nglow .core {
+  stroke-width: calc(3.5px * var(--canvas-zoom-compensation-factor, 1));
+}
+
+/* White-hot center: makes any color read as bright. */
+g.n8nglow .spark {
+  stroke: #fff;
+  stroke-width: calc(1.2px * var(--canvas-zoom-compensation-factor, 1));
+  stroke-opacity: 0.85;
+}
+
+/* Beads are spaced in px so the spacing is equal on every edge. */
+g.n8nglow path.bead {
+  stroke-dasharray: 0.1 15.9;
+}
+
+g.n8nglow .core.bead {
+  stroke-width: calc(5px * var(--canvas-zoom-compensation-factor, 1));
+}
+
+g.n8nglow .halo.bead {
+  stroke-width: calc(11px * var(--canvas-zoom-compensation-factor, 1) * (0.4 + 0.6 * var(--n8nglow-intensity, 1)));
+}
+
+g.n8nglow-on > path.react-flow__edge-path {
+  stroke: var(--n8nglow-color) !important;
+  stroke-width: 1.5px !important;
+  opacity: 0.7 !important;
+}
+
+g.n8nglow-on path.vue-flow__edge-path {
+  stroke: var(--n8nglow-color) !important;
+  stroke-opacity: 0.7;
+}
+
+g.n8nglow path.stream {
+  stroke-dasharray: 26 24;
+}
+
+/* Faint traffic under the pulses keeps the loop continuous. */
+g.n8nglow path.bead.ambient {
+  stroke-width: calc(3px * var(--canvas-zoom-compensation-factor, 1));
+  stroke-opacity: 0.55;
+}
+
+:where([data-test-id$="-node"]:has(> .n8nglow-check, > .n8nglow-ring)) {
+  position: relative;
+}
+
+.n8nglow-check {
+  position: absolute;
+  inset: -1px;
+  z-index: 2;
+  border: 2px solid var(--n8nglow-check, var(--n8nglow-color));
+  border-radius: inherit;
+  box-shadow: 0 0 calc(10px * var(--n8nglow-intensity, 1)) var(--n8nglow-check, var(--n8nglow-color));
+  pointer-events: none;
+}
+
+.n8nglow-check > b {
+  position: absolute;
+  right: -1px;
+  bottom: -1px;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--n8nglow-check, var(--n8nglow-color));
+}
+
+.n8nglow-check svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: #fff;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 0 1px #000a);
+}
+
+g.n8nglow-arrows path.vue-flow__edge-path {
+  marker-end: none !important;
+}
+
+g.n8nglow .n8nglow-arrow path {
+  fill: var(--n8nglow-color);
+  stroke: #fff;
+  stroke-width: 1px;
+  stroke-dasharray: none;
+  stroke-linejoin: round;
+  opacity: 0.8;
+  filter: drop-shadow(0 0 3px var(--n8nglow-color)) drop-shadow(0 0 7px var(--n8nglow-color));
+}
+
+@property --n8nglow-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+.n8nglow-ring,
+.n8nglow-ring > * {
+  position: absolute;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.n8nglow-ring {
+  inset: -3px;
+  z-index: 1;
+  opacity: 0;
+  box-shadow:
+    0 0 calc(14px * var(--n8nglow-intensity, 1)) var(--n8nglow-color),
+    0 0 calc(32px * var(--n8nglow-intensity, 1)) var(--n8nglow-color),
+    inset 0 0 calc(12px * var(--n8nglow-intensity, 1)) var(--n8nglow-color);
+}
+
+/* Two lights chasing each other; the mask keeps only the border. */
+.n8nglow-ring > i {
+  inset: 0;
+  padding: 3px;
+  background: repeating-conic-gradient(
+    from var(--n8nglow-angle),
+    transparent 0deg 60deg,
+    var(--n8nglow-color) 140deg,
+    #fff 175deg,
+    transparent 180deg
+  );
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  animation: n8nglow-spin 1.1s linear infinite;
+}
+
+.n8nglow-ring > em {
+  inset: 0;
+  border: 2px solid var(--n8nglow-color);
+  opacity: 0;
+}
+
+@keyframes n8nglow-spin {
+  to { --n8nglow-angle: 360deg; }
+}

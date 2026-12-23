@@ -1,0 +1,53 @@
+:root { --accent: #2bff88; }
+body { width: 292px; margin: 0; background: #121418; color: #e9ecf1; font: 13px system-ui, sans-serif; }
+header { display: flex; align-items: center; gap: 10px; padding: 14px 16px 6px; }
+header .switch { margin-left: auto; }
+h1 { margin: 0; font-size: 15px; }
+h2 { margin: 14px 0 6px; font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #8b93a1; }
+small { color: #8b93a1; }
+main { padding: 0 16px 14px; }
+
+.preview { display: block; width: 260px; margin: 0 auto; fill: var(--accent); filter: drop-shadow(0 0 4px var(--accent)); }
+.preview path { fill: none; stroke: var(--accent); stroke-linecap: round; }
+.preview .track { stroke-width: 1.5; stroke-dasharray: 4 5; opacity: .45; }
+.preview .pulse { stroke-width: 3.5; stroke-dasharray: 22 100; animation: run 1.6s linear infinite; }
+@keyframes run { from { stroke-dashoffset: 22; } to { stroke-dashoffset: -100; } }
+
+.modes { display: grid; gap: 6px; }
+.modes input { position: absolute; opacity: 0; }
+.modes span { display: block; padding: 8px 11px; border: 1px solid #2a2f38; border-radius: 10px; color: #8b93a1; font-size: 11.5px; cursor: pointer; transition: .2s; }
+.modes b { display: block; color: #e9ecf1; font-size: 13px; }
+.modes span:hover { transform: translateX(3px); }
+.modes input:checked + span { border-color: var(--accent); box-shadow: 0 0 10px -2px var(--accent); }
+.modes input:focus-visible + span { outline: 2px solid var(--accent); }
+
+.colors { display: flex; flex-wrap: wrap; gap: 12px; padding: 3px 4px 4px; }
+.colors button { width: 24px; height: 24px; padding: 0; border: 0; border-radius: 50%; background: var(--c); cursor: pointer; transition: transform .2s; }
+.colors button:hover { transform: scale(1.15); }
+.colors button[aria-pressed="true"] { outline: 2px solid #fff; outline-offset: 3px; box-shadow: 0 0 14px var(--c); }
+.row { display: flex; align-items: center; justify-content: space-between; margin-top: 10px; cursor: pointer; }
+.switch { appearance: none; position: relative; width: 40px; height: 22px; margin: 0; border-radius: 11px; background: #2a2f38; cursor: pointer; transition: .25s; }
+.switch::after { content: ""; position: absolute; top: 3px; left: 3px; width: 16px; height: 16px; border-radius: 50%; background: #fff; transition: .25s cubic-bezier(.4, 1.6, .6, 1); }
+.switch:checked { background: var(--accent); box-shadow: 0 0 10px -1px var(--accent); }
+.switch:checked::after { left: 21px; background: #121418; }
+input[type=range] { width: 150px; accent-color: var(--accent); }
+input[type=range].hue, input[type=range].light { appearance: none; height: 8px; border-radius: 4px; }
+input.hue { background: linear-gradient(90deg, red, #ff0, lime, cyan, blue, magenta, red); }
+input.light { background: linear-gradient(90deg, hsl(var(--hue) 100% 30%), hsl(var(--hue) 100% 50%), #fff); }
+input.hue::-webkit-slider-thumb, input.light::-webkit-slider-thumb { appearance: none; width: 16px; height: 16px; border: 3px solid #fff; border-radius: 50%; background: var(--accent); box-shadow: 0 0 6px #000; cursor: pointer; }
+input[type=text] { width: 80px; padding: 4px 8px; border: 1px solid #2a2f38; border-radius: 6px; background: #1a1d23; color: inherit; font-family: ui-monospace, monospace; }
+#addColor { width: 100%; margin: 10px 0 4px; padding: 6px; border: 1px dashed var(--accent); border-radius: 8px; background: none; color: inherit; cursor: pointer; }
+
+@property --accent { syntax: "<color>"; inherits: true; initial-value: #2bff88; }
+.rgb { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
+.rgb button { padding: 16px 2px 6px; border: 2px solid transparent; border-radius: 10px; background: linear-gradient(90deg, var(--stops)) 0 0 / 200% 100%; color: #fff; font: 600 10.5px system-ui; text-shadow: 0 1px 3px #000, 0 0 3px #000; cursor: pointer; animation: slide 2.4s linear infinite; }
+.rgb button[aria-pressed="true"] { border-color: #fff; box-shadow: 0 0 14px var(--accent); }
+@keyframes slide { to { background-position: -200% 0; } }
+
+nav { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin: 6px 16px; padding: 3px; border-radius: 10px; background: #1a1d23; }
+nav input { position: absolute; opacity: 0; }
+nav span { display: block; padding: 6px; border-radius: 8px; text-align: center; color: #8b93a1; font-weight: 600; cursor: pointer; transition: .2s; }
+nav input:checked + span { background: var(--accent); color: #121418; text-shadow: 0 0 3px #fff; }
+nav input:focus-visible + span { outline: 2px solid #fff; }
+[hidden] { display: none !important; }
+input[type=color] { width: 40px; height: 24px; padding: 0; border: 0; background: none; cursor: pointer; }

@@ -1,0 +1,43 @@
+{
+  "manifest_version": 3,
+  "name": "Flow Glow (n8n + 9Router)",
+  "version": "2.14.0",
+  "description": "Animasi glow mengalir untuk garis workflow n8n dan diagram 9Router.",
+  "permissions": [
+    "storage",
+    "activeTab"
+  ],
+  "action": {
+    "default_title": "n8n Flow Glow",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://n8n.retailactivity.site/*",
+        "https://9router.retailactivity.site/*"
+      ],
+      "js": [
+        "presets.js",
+        "router-fx.js",
+        "content.js"
+      ],
+      "css": [
+        "glow.css"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}

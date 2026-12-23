@@ -1,0 +1,57 @@
+<!doctype html>
+<meta charset="utf-8">
+<link rel="stylesheet" href="popup.css">
+<header>
+  <img src="icons/icon48.png" width="36" height="36" alt="">
+  <div><h1>Flow Glow</h1><small>untuk n8n &amp; 9Router</small></div>
+  <input type="checkbox" class="switch" id="enabled" title="Aktifkan animasi">
+</header>
+<nav>
+  <label><input type="radio" name="site" value="n8n"><span>n8n</span></label>
+  <label><input type="radio" name="site" value="router"><span>9Router</span></label>
+</nav>
+<svg class="preview" viewBox="0 0 260 44">
+  <path class="track" d="M14 30 C80 30 70 14 130 14 S180 30 246 30"/>
+  <path class="pulse" pathLength="100" d="M14 30 C80 30 70 14 130 14 S180 30 246 30"/>
+  <circle cx="14" cy="30" r="6"/><circle cx="130" cy="14" r="6"/><circle cx="246" cy="30" r="6"/>
+</svg>
+<main>
+  <h2>Mode</h2>
+  <div class="modes">
+    <label><input type="radio" name="mode" value="flow"><span><b>Alur Workflow</b>Menyala bergiliran sesuai urutan node</span></label>
+    <label><input type="radio" name="mode" value="comet"><span><b>Serentak</b>Semua garis mengalir bersamaan</span></label>
+    <label><input type="radio" name="mode" value="dots"><span><b>Titik Berjalan</b>Titik-titik glow seperti contoh video</span></label>
+    <label><input type="radio" name="mode" value="combo"><span><b>Titik + Alur Workflow</b>Titik berjalan, menyala bergiliran</span></label>
+  </div>
+  <h2>Warna</h2>
+  <div class="colors" id="palette"></div>
+  <label class="row">Rona<input type="range" id="hue" class="hue" min="0" max="359"></label>
+  <label class="row">Terang<input type="range" id="light" class="light" min="30" max="100"></label>
+  <label class="row">Kode hex<input type="text" id="hex" maxlength="7" spellcheck="false"></label>
+  <button type="button" id="addColor">+ Simpan ke palet</button>
+  <small>Klik kanan warna simpanan untuk menghapus.</small>
+  <h2>RGB bergantian</h2>
+  <div class="rgb" id="rgb"></div>
+  <div id="n8nOptions">
+    <h2>Node di bawah AI Agent</h2>
+    <div class="modes">
+      <label><input type="radio" name="subDir" value="up"><span><b>Naik ↑</b>Dari sub-node ke AI Agent</span></label>
+      <label><input type="radio" name="subDir" value="down"><span><b>Turun ↓</b>Dari AI Agent ke sub-node</span></label>
+      <label><input type="radio" name="subDir" value="round"><span><b>Bolak-balik ⇅</b>Request turun, lalu response naik</span></label>
+    </div>
+    <h2>Efek node &amp; panah</h2>
+    <label class="row">Centang node yang dilewati<input type="checkbox" class="switch" id="check"></label>
+    <label class="row">Panah menyala<input type="checkbox" class="switch" id="arrows"></label>
+    <label class="row">Glow border saat node dilewati<input type="checkbox" class="switch" id="ring"></label>
+    <label class="row">Warna centang ikut glow<input type="checkbox" class="switch" id="checkFollow"></label>
+    <label class="row" id="checkColorRow">Warna centang<input type="color" id="checkColor"></label>
+  </div>
+  <h2>Glow</h2>
+  <label class="row">Mengalir tanpa henti<input type="checkbox" class="switch" id="nonstop"></label>
+  <label class="row"><span>Intensitas <output id="intensityValue"></output></span><input type="range" id="intensity" min="0" max="250" step="5"></label>
+  <label class="row" id="allEdgesRow">Garis utama (n8n)<input type="checkbox" class="switch" id="allEdges"></label>
+  <label class="row">Balik arah<input type="checkbox" class="switch" id="reverse"></label>
+  <label class="row">Kecepatan<input type="range" id="speed" min="0.6" max="3" step="0.2"></label>
+</main>
+<script src="presets.js"></script>
+<script src="popup.js"></script>
